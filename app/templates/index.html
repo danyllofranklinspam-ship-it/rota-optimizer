@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rota Optimizer Web</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">API + painel web</p>
+        <h1>Optimizador de listas de rotas</h1>
+        <p class="lead">Envie o Excel diário e receba a lista tratada no padrão: código postal, endereço corrigido, residência ou comercial, com observação de entregas repetidas.</p>
+      </div>
+      <div class="status-card">
+        <span class="dot"></span>
+        <strong>Sistema pronto</strong>
+        <small>Upload, API, JSON e Excel final</small>
+      </div>
+    </section>
+
+    <section class="panel upload-panel">
+      <form id="uploadForm">
+        <label class="dropzone" for="fileInput" id="dropzone">
+          <input id="fileInput" name="file" type="file" accept=".xlsx,.xls,.csv" required>
+          <span class="drop-title">Clique ou arraste o ficheiro aqui</span>
+          <span class="drop-subtitle">Formatos aceites: .xlsx, .xls ou .csv</span>
+          <span id="fileName" class="file-name"></span>
+        </label>
+
+        <div class="options-grid">
+          <label>
+            País
+            <select name="country" id="country">
+              <option value="PT" selected>Portugal</option>
+              <option value="BR">Brasil</option>
+            </select>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="useGoogle" name="use_google">
+            <span>Usar Google Address Validation, se configurado</span>
+          </label>
+          <button type="submit" id="submitBtn">Optimizar lista</button>
+        </div>
+      </form>
+      <p class="hint">Sem chave Google, o sistema funciona por regras internas. Com chave configurada, a validação de morada/código postal fica mais forte.</p>
+    </section>
+
+    <section id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>A tratar a lista...</p>
+    </section>
+
+    <section id="resultPanel" class="panel hidden">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Resultado</p>
+          <h2>Lista processada</h2>
+        </div>
+        <div class="actions">
+          <a id="downloadXlsx" class="btn" href="#">Baixar Excel</a>
+          <a id="downloadJson" class="btn btn-secondary" href="#">Baixar JSON</a>
+        </div>
+      </div>
+
+      <div id="summaryCards" class="cards"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Código postal</th>
+              <th>Endereço corrigido</th>
+              <th>Tipo</th>
+              <th>Observação</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="errorPanel" class="error hidden"></section>
+
+    <section class="panel docs-panel">
+      <h2>Endpoints da API</h2>
+      <div class="endpoint"><code>POST /api/rotas/optimizar</code><span>Envia Excel/CSV e recebe JSON com o resultado.</span></div>
+      <div class="endpoint"><code>GET /api/rotas/{job_id}/download/xlsx</code><span>Baixa o Excel final.</span></div>
+      <div class="endpoint"><code>GET /api/rotas/{job_id}/download/json</code><span>Baixa o JSON final.</span></div>
+      <a class="docs-link" href="/docs" target="_blank">Abrir documentação Swagger da API</a>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

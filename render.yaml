@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: rota-optimizer-web
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_NAME
+        value: Rota Optimizer Web
+      - key: DATA_DIR
+        value: data/jobs
+      - key: ENABLE_GOOGLE_VALIDATION
+        value: "false"
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
